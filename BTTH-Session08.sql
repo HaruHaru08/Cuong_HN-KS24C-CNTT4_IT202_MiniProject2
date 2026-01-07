@@ -81,3 +81,15 @@ select g.guest_name, count(b.guest_id) count_booking from bookings b
 join guests g on g.guest_id=b.guest_id
 group by guest_name;
 -- 
+select b.booking_id,
+g.guest_name,
+r.room_type,
+(b.check_out - b.check_in) * r.price_per_day as revenue
+from bookings b
+join guests g on g.guest_id = b.guest_id
+join rooms r on r.room_id = b.room_id;
+--
+select r.room_type,sum((b.check_out - b.check_in) * r.price_per_day) as total_revenue
+from bookings b
+join rooms r on r.room_id = b.room_id
+group by r.room_type;
